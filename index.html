@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceClone AI - Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); }
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; min-height: 100vh; }
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="max-w-4xl mx-auto glass border border-gray-700 rounded-2xl p-8 shadow-2xl">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-blue-400">CloneVoice Pro</h1>
+            <p class="text-gray-400">Clonagem de voz com alta fidelidade e emoção</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+                <label class="block font-semibold">1. Voz de Referência (Amostra)</label>
+                <div class="border-2 border-dashed border-gray-500 rounded-lg p-6 text-center hover:border-blue-500 transition cursor-pointer">
+                    <input type="file" id="voiceSample" class="hidden" accept="audio/*">
+                    <label for="voiceSample" class="cursor-pointer">
+                        <span class="block text-sm text-gray-400">Arraste ou clique para subir o áudio (.mp3 ou .wav)</span>
+                        <span id="fileName" class="block mt-2 text-blue-300 font-medium"></span>
+                    </label>
+                </div>
+                <div class="text-xs text-gray-500 mt-2">
+                    *Para melhores resultados, use um áudio limpo de 1 minuto.
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <label class="block font-semibold">2. Ajustes de Intonação</label>
+                <div>
+                    <label class="text-xs text-gray-400">Estabilidade da Emoção</label>
+                    <input type="range" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400">Clareza e Semelhança</label>
+                    <input type="range" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8">
+            <label class="block font-semibold mb-2">3. Texto para Conversão (Máx: 20.000 caracteres)</label>
+            <textarea id="textInput" maxlength="20000" rows="10" 
+                class="w-full bg-gray-900 border border-gray-700 rounded-xl p-4 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+                placeholder="Cole seu roteiro aqui..."></textarea>
+            <div class="text-right text-sm text-gray-500 mt-1">
+                <span id="charCount">0</span> / 20.000
+            </div>
+        </div>
+
+        <div class="mt-8 flex gap-4">
+            <button id="generateBtn" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition shadow-lg">
+                Gerar Áudio Clonado
+            </button>
+            <button id="downloadBtn" disabled class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition shadow-lg opacity-50 cursor-not-allowed">
+                Baixar Áudio (.mp3)
+            </button>
+        </div>
+
+        <div id="playerContainer" class="mt-8 hidden">
+            <h3 class="font-semibold mb-2">Resultado:</h3>
+            <audio id="audioPlayer" controls class="w-full"></audio>
+        </div>
+    </div>
+
+    <script>
+        const textarea = document.getElementById('textInput');
+        const charCount = document.getElementById('charCount');
+        const voiceSample = document.getElementById('voiceSample');
+        const fileName = document.getElementById('fileName');
+
+        // Atualizar contador de caracteres
+        textarea.addEventListener('input', () => {
+            charCount.textContent = textarea.value.length.toLocaleString();
+        });
+
+        // Mostrar nome do arquivo
+        voiceSample.addEventListener('change', (e) => {
+            fileName.textContent = e.target.files[0] ? `Selecionado: ${e.target.files[0].name}` : '';
+        });
+
+        // Lógica de Simulação de Processamento
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            this.textContent = "Processando com IA...";
+            this.disabled = true;
+
+            // Simulação de delay de processamento de rede/IA
+            setTimeout(() => {
+                alert("Para clonagem real, você deve conectar este frontend a uma API (como ElevenLabs ou Play.ht). No momento, este é um protótipo de interface.");
+                this.textContent = "Gerar Áudio Clonado";
+                this.disabled = false;
+                document.getElementById('downloadBtn').disabled = false;
+                document.getElementById('downloadBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+                document.getElementById('playerContainer').classList.remove('hidden');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
